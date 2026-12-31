@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f8">
+<title>A Little Dose of Happiness 🌷</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg,#fff5f8,#ffe4ed,#fce9fa);
+  font-family: 'Segoe UI', sans-serif;
+  color: #69485b;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 540px;
+  margin: auto;
+  padding: 24px 17px 35px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #a66d85;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 42px 5px 28px;
+}
+
+.flower {
+  font-size: 60px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-9px); }
+}
+
+.eyebrow {
+  margin-top: 18px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b57b94;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px,9vw,48px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #a84f79;
+  margin: 14px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #967487;
+  max-width: 320px;
+  margin: auto;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #f7dce6;
+  border-radius: 22px;
+  padding: 21px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 28px #a64c6c0c;
+}
+
+.card h2 {
+  font-family: Georgia,serif;
+  font-weight: 500;
+  font-size: 24px;
+  color: #a84f79;
+  margin: 12px 0 9px;
+}
+
+.card p {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #987789;
+}
+
+.center { text-align: center; }
+
+.separator {
+  height: 1px;
+  background: #f4e2e9;
+  margin: 19px 0;
+}
+
+.label {
+  font-size: 11px;
+  color: #ad7890;
+  letter-spacing: 1px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  border: 1px solid #f0c6d6;
+  background: white;
+  color: #a74f77;
+  padding: 12px 9px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #fff0f6;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.result {
+  display: none;
+  background: #fff5f8;
+  border-radius: 17px;
+  padding: 20px 14px;
+  margin-top: 16px;
+  animation: appear .35s ease;
+}
+
+.result.show { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-icon { font-size: 32px; }
+
+.result h3 {
+  font-family: Georgia,serif;
+  font-weight: 500;
+  color: #a84f79;
+  font-size: 21px;
+  margin: 10px 0;
+}
+
+.result p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.primary {
+  background: linear-gradient(120deg,#e879a4,#c17bc9);
+  color: white;
+  border: 0;
+  margin-top: 14px;
+  padding: 12px 20px;
+  box-shadow: 0 5px 14px #d77a9d40;
+}
+
+.reminder {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+
+.reminder-icon { font-size: 34px; }
+
+.progress {
+  height: 7px;
+  background: #f8e5ed;
+  border-radius: 9px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #df85a9;
+}
+
+.footer {
+  text-align: center;
+  padding: 26px 5px 10px;
+}
+
+.footer h2 {
+  font-family: Georgia,serif;
+  font-weight: 500;
+  font-size: 22px;
+  color: #a84f79;
+  margin: 12px 0 7px;
+}
+
+.footer p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #9b7b8b;
+}
+
+.sparkle {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  animation: rise linear infinite;
+  opacity: .6;
+}
+
+@keyframes rise {
+  from { transform: translateY(110vh) rotate(0); }
+  to { transform: translateY(-100px) rotate(260deg); }
+}
+
+button:focus-visible {
+  outline: 3px solid #bd79a0;
+  outline-offset: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+  <span>✿ A LITTLE HAPPY PLACE</span>
+  <span>2027 ✨</span>
+</header>
+
+<section class="hero">
+  <div class="flower">🌷</div>
+
+  <div class="eyebrow">A NEW YEAR SPECIAL</div>
+
+  <h1>
+    Hey, JK!<br>
+    A little something<br>
+    for you ♡
+  </h1>
+
+  <p class="subtitle">
+    Because people who spend their days caring
+    for others deserve a little happiness too.
+  </p>
+</section>
+
+<section class="card center">
+
+  <div style="font-size:34px">🩺 🌸 ☁️</div>
+
+  <h2>To someone in scrubs...</h2>
+
+  <p>
+    Your work takes patience, kindness and strength.
+    I hope the year ahead gives you as much care
+    and happiness as you bring to others.
+  </p>
+
+  <div class="separator"></div>
+
+  <div class="label">YOUR LITTLE HAPPINESS CORNER</div>
+
+  <div class="buttons">
+    <button onclick="showMessage('compliment')">
+      💌 Kind words
+    </button>
+
+    <button onclick="showMessage('smile')">
+      😊 Make me smile
+    </button>
+
+    <button onclick="showMessage('break')">
+      ☕ Tiny break
+    </button>
+
+    <button onclick="showMessage('wish')">
+      ✨ My 2027 wish
+    </button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-icon" id="resultIcon">💗</div>
+    <h3 id="resultTitle">A little reminder</h3>
+    <p id="resultMessage"></p>
+
+    <button class="primary" onclick="nextMessage()">
+      Another one ✨
+    </button>
+  </div>
+
+</section>
+
+<section class="card">
+
+  <div class="reminder">
+    <div class="reminder-icon">🧸</div>
+
+    <div>
+      <h2 style="font-size:19px;margin:0">
+        Friendly reminder
+      </h2>
+
+      <p style="font-size:11px">
+        Not everything has to be productive.
+      </p>
+    </div>
+  </div>
+
+  <p style="margin-top:13px">
+    Drink some water. Take a deep breath.
+    Rest when you can. You are a human being
+    before you are a healthcare hero. 💕
+  </p>
+
+  <div class="progress">
+    <span></span>
+  </div>
+
+  <p style="font-size:10px;margin-top:8px">
+    100% permission to take a little break.
+  </p>
+
+</section>
+
+<footer class="footer">
+
+  <div style="font-size:23px">🌸 ☁️ 🌸</div>
+
+  <h2>Have a wonderful 2027!</h2>
+
+  <p>
+    May your shifts be peaceful, your coffee stay warm,
+    and your days be full of little reasons to smile.
+  </p>
+
+  <div style="
+    margin-top:18px;
+    font-size:11px;
+    letter-spacing:1px;
+    color:#ad8093;
+  ">
+    A LITTLE CREATION, JUST TO SPREAD SOME JOY ♡
+  </div>
+
+</footer>
+
+</div>
+
+<script>
+
+const messages = {
+
+  compliment: {
+    icon: "💗",
+    title: "A kind reminder",
+    items: [
+      "Your kindness matters more than you know.",
+      "You deserve appreciation for all the little things you do.",
+      "The world needs more people who care the way you do.",
+      "Never underestimate the difference one kind person can make."
+    ]
+  },
+
+  smile: {
+    icon: "😊",
+    title: "A little smile",
+    items: [
+      "If today were a flower, I hope yours would be a sunflower. 🌻",
+      "Reminder: You are allowed to have a main-character moment today.",
+      "Sending you a pocket-sized smile. Keep it for emergencies!",
+      "May your day have fewer problems than a hospital printer. 😂"
+    ]
+  },
+
+  break: {
+    icon: "☕",
+    title: "Your tiny break",
+    items: [
+      "Unclench your jaw. Drop your shoulders. Breathe slowly.",
+      "A little water break? Your future self says thank you. 💧",
+      "Close your eyes for a moment. You deserve a peaceful pause.",
+      "Take a moment for yourself. The world can wait a minute."
+    ]
+  },
+
+  wish: {
+    icon: "✨",
+    title: "A wish for your 2027",
+    items: [
+      "More happiness, less stress and beautiful surprises.",
+      "May every effort you make bring something wonderful back to you.",
+      "Good health, good people, peaceful days and big achievements.",
+      "May 2027 be a chapter you look back on with a big smile."
+    ]
+  }
+
+};
+
+let currentCategory = "compliment";
+let currentIndex = 0;
+
+function showMessage(category) {
+
+  currentCategory = category;
+  currentIndex = 0;
+
+  displayMessage();
+
+}
+
+function displayMessage() {
+
+  const data = messages[currentCategory];
+
+  document.getElementById("resultIcon").textContent =
+    data.icon;
+
+  document.getElementById("resultTitle").textContent =
+    data.title;
+
+  document.getElementById("resultMessage").textContent =
+    data.items[currentIndex];
+
+  const result = document.getElementById("result");
+
+  result.classList.remove("show");
+
+  void result.offsetWidth;
+
+  result.classList.add("show");
+
+}
+
+function nextMessage() {
+
+  const items = messages[currentCategory].items;
+
+  currentIndex = (currentIndex + 1) % items.length;
+
+  displayMessage();
+
+}
+
+// Floating decorative elements
+
+const symbols = ["♡", "✧", "🌸", "💕"];
+
+for (let i = 0; i < 18; i++) {
+
+  const element = document.createElement("span");
+
+  element.className = "sparkle";
+
+  element.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  element.style.left = Math.random() * 100 + "vw";
+
+  element.style.fontSize =
+    (12 + Math.random() * 15) + "px";
+
+  element.style.animationDuration =
+    (8 + Math.random() * 12) + "s";
+
+  element.style.animationDelay =
+    (-Math.random() * 15) + "s";
+
+  document.body.appendChild(element);
+
+}
+
+</script>
+
+</body>
+</html>
